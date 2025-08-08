@@ -1,16 +1,18 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { NotFoundExceptionFilter } from './common/filters/not-found-exception.filter'
-import { BadRequestExceptionFilter } from './common/filters/bad-request-exception.filter'
+import { HttpExceptionFilter } from './filters/http-exception-filter'
 import { ValidationPipe } from '@nestjs/common';
+import { config } from './config'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.useGlobalFilters(
-    new NotFoundExceptionFilter(),
-    new BadRequestExceptionFilter(),
-  )
+
+  // 过滤器
+  app.useGlobalFilters(new HttpExceptionFilter())
+
+  // 参数校验
   app.useGlobalPipes(new ValidationPipe());
-  await app.listen(process.env.PORT ?? 3000);
+
+  await app.listen(config.port);
 }
 bootstrap();
