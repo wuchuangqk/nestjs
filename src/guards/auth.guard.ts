@@ -23,9 +23,9 @@ export class AuthGuard implements CanActivate {
     if (isInWhiteList) return true
 
     // 验证token
-    const token = request.header('token')
-    if (!token) throw new UnauthorizedException('缺少token')
-    if (!this.userService.checkToken(token)) throw new UnauthorizedException('token不存在')
+    // const token = request.header('token')
+    // if (!token) throw new UnauthorizedException('缺少token')
+    // if (!this.userService.checkToken(token)) throw new UnauthorizedException('token不存在')
 
     return true
   }

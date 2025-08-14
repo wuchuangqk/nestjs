@@ -13,6 +13,13 @@ async function bootstrap() {
   // 参数校验
   app.useGlobalPipes(new ValidationPipe());
 
+  // 开启 CORS
+  app.enableCors({
+    origin: '*', // 允许的前端地址
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true, // 允许携带 Cookie
+  });
+
   await app.listen(config.port);
 }
 bootstrap();

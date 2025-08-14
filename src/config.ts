@@ -1,9 +1,13 @@
-const dev = {
+const common = {
   port: 3000,
 }
 
+const dev = {
+  ...common,
+}
+
 const prod = {
-  port: 3001,
+  ...common,
 }
 
 export const config = process.env.NODE_ENV === 'dev' ? dev : prod
